@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FARIDA CLINIC — compassionate, respectful healthcare. Contact us for clinic information and appointments.">
+  <meta name="theme-color" content="#123f36">
+  <title>FARIDA CLINIC | Compassionate Care</title>
+  <style>
+    :root {
+      --green: #123f36;
+      --green2: #1d6554;
+      --mint: #eaf3ee;
+      --gold: #c5a45d;
+      --cream: #fbf8f1;
+      --ink: #20312d;
+      --muted: #687772;
+      --white: #fff;
+      --shadow: 0 16px 45px rgba(18,63,54,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.6; background: #fff; }
+    a { color: inherit; }
+    .topline { background: var(--green); color: #fff; text-align: center; padding: 8px 16px; font-size: .86rem; letter-spacing: .04em; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-bottom: 1px solid #e8eee9; }
+    .nav { max-width: 1120px; margin: auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50% 50% 50% 8px; background: var(--green); color: var(--gold); font-family: Georgia,serif; font-size: 1.45rem; font-weight: bold; }
+    .brand strong { display: block; color: var(--green); letter-spacing: .12em; font-size: .98rem; }
+    .brand small { display: block; color: var(--muted); font-size: .68rem; letter-spacing: .16em; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a { text-decoration: none; font-size: .91rem; font-weight: 600; }
+    nav a:hover { color: var(--green2); }
+    .nav-cta, .btn { display: inline-block; text-decoration: none; background: var(--green); color: #fff; padding: 12px 20px; border-radius: 5px; font-weight: 700; border: 1px solid var(--green); }
+    .nav-cta:hover, .btn:hover { background: var(--green2); }
+    .menu { display: none; background: none; border: 1px solid #d6e0da; border-radius: 5px; padding: 8px 11px; color: var(--green); font-size: 1.2rem; }
+    .hero { background: linear-gradient(110deg, rgba(12,48,41,.96), rgba(18,63,54,.82)), radial-gradient(circle at 80% 20%, #c5a45d 0, transparent 35%); color: #fff; overflow: hidden; }
+    .hero-inner { max-width: 1120px; margin: auto; padding: 86px 22px 92px; display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 50px; }
+    .eyebrow { color: #e3cc91; text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 700; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.6rem, 6vw, 4.8rem); line-height: 1.08; font-weight: 500; margin: 18px 0; }
+    .hero p { max-width: 560px; color: #e6eeea; font-size: 1.08rem; }
+    .hero .btn { margin-top: 18px; background: var(--gold); border-color: var(--gold); color: #172f29; }
+    .hero .btn:hover { background: #d8bd7c; }
+    .hero-card { min-height: 330px; border: 1px solid rgba(255,255,255,.28); border-radius: 180px 180px 12px 12px; background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 34px; box-shadow: 0 25px 70px rgba(0,0,0,.15); }
+    .hero-card .cross { font-size: 4.5rem; color: var(--gold); line-height: 1; font-family: Georgia,serif; }
+    .hero-card strong { font: 1.5rem Georgia,serif; margin-top: 18px; }
+    .hero-card span { color: #e4ece7; margin-top: 7px; font-size: .9rem; }
+    section { padding: 76px 22px; }
+    .wrap { max-width: 1120px; margin: auto; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-head .eyebrow { color: var(--green2); }
+    h2 { font: 500 clamp(2rem,4vw,3rem)/1.15 Georgia,serif; color: var(--green); margin: 12px 0; }
+    .section-head p, .muted { color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 54px; align-items: center; }
+    .quote-panel { background: var(--cream); border-left: 4px solid var(--gold); padding: 34px; border-radius: 4px 16px 16px 4px; }
+    .quote-panel p { font: 1.55rem/1.4 Georgia,serif; color: var(--green); margin: 0; }
+    .quote-panel small { display: block; color: var(--muted); margin-top: 18px; }
+    .values { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 34px; }
+    .value { background: #fff; border: 1px solid #e7eee9; border-radius: 12px; padding: 23px; }
+    .value b { color: var(--green); display: block; margin-bottom: 7px; }
+    .value p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .services { background: var(--mint); }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 8px 25px rgba(18,63,54,.05); }
+    .service .symbol { color: var(--gold); font-size: 1.8rem; }
+    .service h3 { color: var(--green); margin: 10px 0 6px; font: 1.25rem Georgia,serif; }
+    .service p { color: var(--muted); font-size: .92rem; margin: 0; }
+    .notice { margin-top: 22px; padding: 14px 17px; background: #fff9e9; border: 1px solid #ead9ad; color: #66552d; border-radius: 8px; font-size: .88rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .contact-card { background: var(--cream); padding: 30px; border-radius: 14px; }
+    .contact-row { margin: 17px 0; }
+    .contact-row b { display: block; color: var(--green); }
+    .contact-row span { color: var(--muted); }
+    .contact-action { margin-top: 20px; display: inline-block; color: var(--green); font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--gold); }
+    footer { background: #0d3029; color: #dce8e1; padding: 30px 22px; text-align: center; font-size: .88rem; }
+    footer strong { color: #fff; letter-spacing: .12em; }
+    .disclaimer { max-width: 850px; margin: 12px auto 0; color: #b8c9c0; font-size: .78rem; }
+    @media (max-width: 760px) {
+      nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 18px 22px 24px; border-bottom: 1px solid #e8eee9; flex-direction: column; align-items: stretch; gap: 16px; }
+      nav.open { display: flex; }
+      .menu { display: block; }
+      .nav-cta { text-align: center; }
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 62px; gap: 35px; }
+      .hero-card { min-height: 245px; border-radius: 120px 120px 12px 12px; }
+      .values, .service-grid { grid-template-columns: 1fr; }
+      section { padding: 58px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">FARIDA CLINIC · Compassionate care, respectful service</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home" aria-label="Farida Clinic home">
+        <span class="mark">F</span>
+        <span><strong>FARIDA CLINIC</strong><small>CARE WITH COMPASSION</small></span>
+      </a>
+      <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+      <nav>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
+        <a class="nav-cta" href="#contact">Contact the clinic</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Welcome to Farida Clinic</div>
+          <h1>Your health.<br>Our care.</h1>
+          <p>A welcoming clinic website where you can learn about our care, find useful information and contact the clinic. We believe every person deserves to be treated with dignity, kindness and respect.</p>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <div class="hero-card">
+          <div class="cross">✚</div>
+          <strong>Care with compassion</strong>
+          <span>Respect · Kindness · Professionalism</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="quote-panel">
+          <p>“Every patient deserves to be heard, respected and cared for.”</p>
+          <small>Our care promise</small>
+        </div>
+        <div>
+          <div class="eyebrow">About us</div>
+          <h2>A caring place for your health journey.</h2>
+          <p class="muted">FARIDA CLINIC is building a welcoming healthcare experience centred on people. Our aim is to provide clear information, respectful communication and a supportive environment for every person who contacts us.</p>
+          <p class="muted">Please contact the clinic directly to confirm currently available services, opening hours and appointment arrangements.</p>
+        </div>
+      </div>
+      <div class="wrap values">
+        <div class="value"><b>Respect</b><p>We believe everyone should be treated with dignity and understanding.</p></div>
+        <div class="value"><b>Compassion</b><p>We value kindness, listening and clear communication.</p></div>
+        <div class="value"><b>Trust</b><p>We aim to share accurate information and explain care clearly.</p></div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">How we can help</div>
+          <h2>Clinic information</h2>
+          <p>Contact FARIDA CLINIC to ask about the services currently offered and whether an appointment is needed.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service"><div class="symbol">♡</div><h3>Patient support</h3><p>Information on how to contact the clinic and ask questions about available care.</p></article>
+          <article class="service"><div class="symbol">＋</div><h3>Clinic services</h3><p>Add the clinic's verified and currently approved services here before publishing.</p></article>
+          <article class="service"><div class="symbol">◷</div><h3>Appointments</h3><p>Contact the clinic to confirm appointment availability and opening hours.</p></article>
+        </div>
+        <div class="notice"><strong>Before publishing:</strong> Replace the general text with accurate clinic details and only list services that the clinic is authorised and equipped to provide.</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="eyebrow">Contact us</div>
+          <h2>We would be glad to hear from you.</h2>
+          <p class="muted">For appointments, directions or questions about available services, please use the clinic's confirmed contact details below.</p>
+          <p class="muted">This website is an information page and is not an emergency service. If you have a medical emergency, seek urgent help from local emergency services or the nearest appropriate health facility.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-row"><b>Location</b><span>[Add the clinic's confirmed address, Soroti, Uganda]</span></div>
+          <div class="contact-row"><b>Telephone / WhatsApp</b><span>[Add the clinic phone number]</span></div>
+          <div class="contact-row"><b>Email</b><span>[Add the clinic email address]</span></div>
+          <div class="contact-row"><b>Opening hours</b><span>[Add confirmed opening days and hours]</span></div>
+          <a class="contact-action" href="mailto:">Email the clinic (add email address first) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>FARIDA CLINIC</strong>
+    <div>Care with compassion.</div>
+    <div class="disclaimer">Website information is general and does not replace advice from a qualified healthcare professional. Please confirm clinic services and contact details directly.</div>
+    <div style="margin-top:16px">© <span id="year"></span> FARIDA CLINIC. All rights reserved.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
